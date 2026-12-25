@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#030006" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="https://files.catbox.moe/n1g0vk.png" />
+    <title>Melodify — Your Sound. Your World.</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/splash.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Dynamic Breathing Aurora Frame Glow -->
+    <div id="auroraFrame" class="aurora-frame"></div>
+
+    <!-- Animated Splash Screen -->
+    <div id="melodify-splash">
+      <div class="splash-glow"></div>
+      <div class="splash-content">
+        <div class="melodify-logo">
+          <img src="https://files.catbox.moe/n1g0vk.png" alt="Melodify" />
+        </div>
+        <div class="splash-name"><span>Melo</span><span class="accent-text">dify</span></div>
+        <div class="splash-tagline">YOUR SOUND. YOUR WORLD.</div>
+        <div class="audio-wave">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <!-- Top Bar -->
+      <header class="top-header">
+        <div class="brand" id="brandLogo">
+          <img src="https://files.catbox.moe/n1g0vk.png" alt="Melodify" class="brand-logo-img" />
+          <div>
+            <h1>Melo<span class="accent-text">dify</span></h1>
+            <p class="brand-sub">Guest Listener</p>
+          </div>
+        </div>
+        <button id="headerRefreshBtn" class="circle-icon-btn" title="Refresh Feed">↻</button>
+      </header>
+
+      <!-- Main Views -->
+      <main class="main-content" id="mainContent">
+        <!-- 1. HOME VIEW -->
+        <section id="view-home" class="view active">
+          <div class="home-hero">
+            <div>
+              <h2 class="greeting" id="greetingText">Good Afternoon</h2>
+              <p class="muted-text">Your Sound. Your World. • Fresh Mix</p>
+            </div>
+          </div>
+
+          <div id="categoryChips" class="chip-row"></div>
+
+          <div class="section-block">
+            <h3 class="section-heading">✦ Trending Now</h3>
+            <div id="trendingRow" class="card-row">
+              <p class="muted-text">Loading trending songs...</p>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-heading">Popular Artists</h3>
+            <div id="artistsRow" class="artist-row"></div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-heading">Made For You</h3>
+            <p class="section-sub">Curated mix tuned to your vibe</p>
+            <div id="madeForYouRow" class="card-row"></div>
+          </div>
+        </section>
+
+        <!-- 2. SEARCH VIEW -->
+        <section id="view-search" class="view">
+          <h2 class="view-title">Search</h2>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Songs, artists, phonk, anime OST..."
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="icon-btn hidden" title="Clear">✕</button>
+          </div>
+          <div id="searchHistorySection" class="history-section"></div>
+          <div id="topResultBox" class="hidden"></div>
+          <div id="searchResults" class="track-list"></div>
+        </section>
+
+        <!-- 3. LIBRARY VIEW -->
+        <section id="view-library" class="view">
+          <div class="view-header-row">
+            <h2 class="view-title">Your Library</h2>
+            <button id="newPlaylistBtn" class="pill-btn">+ New Playlist</button>
+          </div>
+          <div class="pill-tabs" id="libraryTabs">
+            <button class="pill-tab active" data-lib-tab="playlists">Playlists</button>
+            <button class="pill-tab" data-lib-tab="liked">Liked</button>
+            <button class="pill-tab" data-lib-tab="recents">Recents</button>
+          </div>
+          <div id="libraryContent" class="track-list"></div>
+        </section>
+
+        <!-- 4. SETTINGS VIEW -->
+        <section id="view-settings" class="view">
+          <h2 class="view-title">Settings</h2>
+
+          <div class="settings-card profile-banner">
+            <img src="https://files.catbox.moe/n1g0vk.png" alt="" class="settings-avatar" />
+            <div class="min-w-0">
+              <h3>Guest Listener</h3>
+              <p class="muted-text">Dynamic Neon • Free Forever</p>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div>
+                <p class="setting-title">Aurora Frame Glow</p>
+                <p class="muted-text">Dynamic neon aura matching song artwork</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleAurora" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <p class="setting-title">Show Audio Quality Badge</p>
+                <p class="muted-text">Display 320K HQ badge on artwork</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleQualityBadge" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <p class="setting-title">Auto-Queue Similar Songs</p>
+                <p class="muted-text">Off by default — turn on for radio autoplay</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleAutoQueue" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <button id="clearStatsBtn" class="setting-btn">Clear listening history</button>
+            <button id="backupDataBtn" class="setting-btn">Backup user data (JSON)</button>
+            <button id="restoreDataBtn" class="setting-btn">Restore user data</button>
+            <input type="file" id="restoreFileInput" accept=".json" class="hidden" />
+          </div>
+
+          <div class="settings-card about-card">
+            <p class="setting-title">About This App</p>
+            <p class="muted-text">Melodify • Version 1.0.0 • Dynamic Neon</p>
+            <p class="dev-credit">DEVELOPER & RIGHTS HOLDER: <span>Madhav G</span></p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mini Player -->
+      <div id="miniPlayer" class="mini-player hidden">
+        <div class="mini-progress-bar">
+          <div id="miniProgressFill" class="mini-progress-fill"></div>
+        </div>
+        <div class="mini-player-inner">
+          <div class="mini-track-info" id="openFullPlayerBtn">
+            <img id="miniArtwork" src="" alt="" class="mini-art" />
+            <div class="mini-meta">
+              <p id="miniTitle" class="track-title">No track</p>
+              <p id="miniArtist" class="track-artist">Select a song</p>
+            </div>
+          </div>
+          <div class="mini-controls">
+            <button id="miniLikeBtn" class="icon-btn" title="Like">♡</button>
+            <button id="miniPlayBtn" class="play-circle-sm" title="Play/Pause">▶</button>
+            <button id="miniNextBtn" class="icon-btn" title="Next">⏭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating 4-Tab Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="home"><span>⌂</span><small>Home</small></button>
+        <button class="nav-btn" data-tab="search"><span>🔍</span><small>Search</small></button>
+        <button class="nav-btn" data-tab="library"><span>☰</span><small>Library</small></button>
+        <button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+      </nav>
+    </div>
+
+    <!-- Full-Screen Now Playing Modal (Dynamic Theme + Synced Lyrics) -->
+    <div id="fullPlayerModal" class="full-modal hidden">
+      <div class="full-modal-header">
+        <button id="closeFullPlayerBtn" class="icon-btn">⌄</button>
+        <span class="modal-subtitle">NOW PLAYING</span>
+        <button id="toggleQueueBtn" class="icon-btn" title="Queue">☰</button>
+      </div>
+
+      <div class="full-modal-body" id="playerMainPanel">
+        <div class="full-art-wrap">
+          <img id="fullArtwork" src="" alt="" class="full-art" />
+          <span id="fullQualityBadge" class="hq-badge">320K HQ</span>
+        </div>
+
+        <div class="full-meta-row">
+          <div class="min-w-0">
+            <h2 id="fullTitle" class="full-title">Track Title</h2>
+            <p id="fullArtist" class="full-artist">Artist</p>
+          </div>
+          <button id="fullLikeBtn" class="icon-btn-lg">♡</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" />
+          <div class="time-row">
+            <span id="currentTimeLabel">0:00</span>
+            <span id="durationLabel">0:00</span>
+          </div>
+        </div>
+
+        <div class="transport-row">
+          <button id="shuffleBtn" class="icon-btn" title="Shuffle">🔀</button>
+          <button id="prevBtn" class="icon-btn-lg" title="Previous">⏮</button>
+          <button id="fullPlayBtn" class="play-circle-lg" title="Play/Pause">▶</button>
+          <button id="nextBtn" class="icon-btn-lg" title="Next">⏭</button>
+          <button id="repeatBtn" class="icon-btn" title="Repeat">🔁</button>
+        </div>
+
+        <div class="extra-controls">
+          <label class="vol-wrap">
+            🔊 <input type="range" id="volumeBar" min="0" max="1" step="0.02" value="1" />
+          </label>
+          <button id="toggleLyricsBtn" class="pill-btn-sm">Lyrics</button>
+        </div>
+
+        <!-- Synced Lyrics Panel -->
+        <div id="lyricsPanel" class="lyrics-panel hidden">
+          <div class="lyrics-header">
+            <span>SYNCED LYRICS</span>
+          </div>
+          <div id="lyricsLines" class="lyrics-lines"></div>
+        </div>
+      </div>
+
+      <!-- Queue Panel -->
+      <div id="queuePanel" class="queue-panel hidden">
+        <div class="view-header-row">
+          <h3>Up Next</h3>
+          <button id="clearQueueBtn" class="pill-btn-sm">Clear</button>
+        </div>
+        <div id="queueList" class="track-list"></div>
+      </div>
+    </div>
+
+    <!-- 3-Dot Action Sheet -->
+    <div id="actionSheetBackdrop" class="sheet-backdrop hidden">
+      <div class="action-sheet">
+        <div class="sheet-header">
+          <img id="sheetArt" src="" alt="" class="sheet-art" />
+          <div class="min-w-0">
+            <p id="sheetTitle" class="track-title"></p>
+            <p id="sheetArtist" class="track-artist"></p>
+          </div>
+        </div>
+        <div class="sheet-actions" id="sheetActions"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <audio id="audioEngine" crossorigin="anonymous"></audio>
+
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.getElementById('melodify-splash')?.remove(), 2650);
+      });
+    </script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
