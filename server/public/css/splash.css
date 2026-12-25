@@ -1,0 +1,94 @@
+#melodify-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #030006;
+  overflow: hidden;
+  animation: splashExit 0.65s ease 1.95s forwards;
+}
+
+.splash-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: #8500ff;
+  filter: blur(130px);
+  opacity: 0;
+  animation: glowIn 1.2s ease forwards;
+}
+
+.splash-content {
+  position: relative;
+  text-align: center;
+}
+
+.melodify-logo {
+  width: 112px;
+  height: 112px;
+  margin: auto;
+  border-radius: 28px;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.5) rotate(-12deg);
+  box-shadow: 0 0 32px rgba(160, 0, 255, 0.75);
+  animation: logoIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
+}
+
+.melodify-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.splash-name {
+  margin-top: 18px;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: textIn 0.65s ease 0.65s forwards;
+}
+
+.splash-tagline {
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #9e86ad;
+  opacity: 0;
+  animation: textIn 0.6s ease 1s forwards;
+}
+
+.audio-wave {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  height: 35px;
+  margin-top: 28px;
+}
+
+.audio-wave i {
+  width: 3px;
+  height: 8px;
+  border-radius: 5px;
+  background: #ae43ff;
+  box-shadow: 0 0 12px #a000ff;
+  animation: wave 0.7s ease-in-out infinite alternate;
+}
+
+.audio-wave i:nth-child(2n) { animation-delay: 0.2s; }
+.audio-wave i:nth-child(3n) { animation-delay: 0.4s; }
+.audio-wave i:nth-child(4n) { animation-delay: 0.1s; }
+
+@keyframes logoIn { to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes textIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes glowIn { to { opacity: 0.35; transform: scale(1.3); } }
+@keyframes wave { from { height: 5px; } to { height: 29px; } }
+@keyframes splashExit { to { opacity: 0; visibility: hidden; pointer-events: none; } }
